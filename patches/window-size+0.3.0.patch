@@ -1,0 +1,21 @@
+diff --git a/node_modules/window-size/index.js b/node_modules/window-size/index.js
+index 1a51c97..d78097e 100644
+--- a/node_modules/window-size/index.js
++++ b/node_modules/window-size/index.js
+@@ -10,3 +10 @@
+ var tty = require('tty');
+-var os = require('os');
+-var execSync = require('child_process').execSync;
+@@ -26,12 +24,6 @@
+       height = process.stdout.rows;
+       width = process.stdout.columns;
+     }
+-  } else if (os.release().startsWith('10')) {
+-    var numberPattern = /\d+/g;
+-    var cmd = 'wmic path Win32_VideoController get CurrentHorizontalResolution,CurrentVerticalResolution';
+-    var code = execSync(cmd).toString('utf8');
+-    var res = code.match(numberPattern);
+-    return { height: ~~res[1], width: ~~res[0] };
+   } else {
+     return { height: undefined, width: undefined };
+   }
